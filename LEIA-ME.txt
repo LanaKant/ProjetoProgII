@@ -1,0 +1,64 @@
+LABORATORIO DE POCOES - Projeto de Programacao II
+
+REQUISITOS
+- Java 17 ou superior (testado com Java 21)
+- Nenhuma biblioteca externa.
+
+COMO EXECUTAR
+1. Extraia o arquivo ZIP.
+2. Abra a pasta LaboratorioDePocoes em uma IDE Java (IntelliJ, Eclipse ou VS Code com Extension Pack for Java).
+3. Marque a pasta src como source folder, se a IDE solicitar.
+4. Execute a classe Main.java.
+
+OU PELO TERMINAL, dentro da pasta LaboratorioDePocoes:
+  javac -encoding UTF-8 -d out src/model/interfaces/*.java src/model/entities/*.java src/exceptions/*.java src/model/dao/*.java src/service/*.java src/view/styles/*.java src/view/components/*.java src/view/*.java src/controller/*.java src/Main.java
+  java -cp out Main
+
+FUNCIONALIDADES
+- Escolher ingredientes individualmente e adicioná-los ao caldeirão.
+- Adicionar o mesmo ingrediente mais de uma vez.
+- Remover um ingrediente selecionado ou limpar o caldeirão.
+- Misturar os ingredientes na ordem escolhida pelo usuário.
+- A ordem exata dos ingredientes é importante para reconhecer uma receita.
+- Preparar cinco poções por meio das combinações corretas.
+- Descontar automaticamente os ingredientes do estoque quando a poção é preparada.
+- Informar quando a mistura não corresponde a uma receita conhecida.
+- Consultar ingredientes, categorias, quantidades e raridades.
+- Repor estoque de um ingrediente selecionado.
+- Consultar livro de receitas e histórico de preparações.
+- Exportar o histórico para arquivo .txt e importar um histórico salvo anteriormente.
+- Tratar estoque insuficiente, receita inválida e quantidades inválidas.
+
+RECEITAS CADASTRADAS (SEQUÊNCIA EXATA)
+- Poção de Cura: Erva lunar -> Asfódelo -> Erva lunar
+- Poção de Energia: Mandrágora -> Cristal mágico -> Cristal mágico
+- Poção da Invisibilidade: Pena de fênix -> Pedra da lua -> Pedra da lua
+- Poção Polissuco: Presas de cobra -> Escama de dragão -> Mandrágora -> Presas de cobra
+- Felix Felicis: Pedra da lua -> Pena de fênix -> Erva lunar -> Pedra da lua -> Erva lunar
+
+OBSERVACOES
+- Ingredientes e receitas ficam em memória e são reiniciados ao fechar o programa; não há banco de dados. O histórico pode ser salvo e recuperado manualmente por arquivo .txt.
+- As receitas são simplificadas e fictícias para fins acadêmicos.
+- Misturas que não correspondem exatamente a uma receita não consomem ingredientes.
+- Os DAOs mantêm os dados em coleções ArrayList; o histórico também oferece importação e exportação manual em arquivo .txt.
+
+REQUISITOS DE POO DO ENUNCIADO
+- Herança: IngredienteVegetal, IngredienteAnimal e IngredienteMineral estendem Ingrediente.
+- Polimorfismo: cada subtipo implementa descreverEfeito() de forma própria.
+- Coleções: listas ArrayList usadas nas classes DAO.
+- Classe abstrata: Ingrediente.
+- Interface: Preparavel, implementada por Pocao.
+- Arquitetura MVC em camadas: controller, model (entities, dao e interfaces), service, view (components e styles) e exceptions.
+- Interface gráfica: Java Swing, com TelaPrincipal responsável por reunir as abas, componentes visuais em view/components e estilos compartilhados em view/styles.
+- Controller: LaboratorioController coordena as interações da interface com o LaboratorioService, sem manipular diretamente componentes Swing.
+- Comunicação entre camadas: a View oferece métodos de apresentação (atualização de tabelas, seleção, mistura e diálogos); o Controller usa esses métodos e delega as operações de negócio ao Service.
+- Service: concentra as operações do laboratório e é a única camada usada pelo Controller para consultar e alterar os dados; os DAOs permanecem encapsulados no Service.
+- Exceções: EstoqueInsuficienteException, ReceitaInvalidaException e QuantidadeInvalidaException, além de validação de entrada numérica.
+
+ATUALIZACAO VISUAL
+- Cabeçalho com degradê azul/roxo e identificação da oficina.
+- Abas com fundo escuro, texto claro e destaque colorido na aba selecionada.
+- Painéis internos com cartões contrastantes e bordas suaves.
+- Botões roxo, azul e cinza com efeito ao passar o mouse.
+- Tabelas com cabeçalhos roxos, texto escuro e linhas mais legíveis.
+- Interface ampliada para melhorar o espaço de leitura.
